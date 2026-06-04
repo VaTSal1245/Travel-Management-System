@@ -1,0 +1,113 @@
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>{{ isEditMode ? 'Edit Draft Request' : 'New Travel Request' }}</h1>
+        <p>
+            {{ isEditMode ? 'Update your draft travel request.' : 'Create a travel request and submit it for approval.' }}
+        </p>
+    </div>
+
+    <div class="card form-card">
+        <div class="card-header">
+            <h2>Trip Details</h2>
+        </div>
+
+        <div class="card-body">
+
+            <p class="success-text" *ngIf="successMessage">
+                {{ successMessage }}
+            </p>
+
+            <p class="error-text" *ngIf="errorMessage">
+                {{ errorMessage }}
+            </p>
+
+            <form [formGroup]="travelRequestForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Destination <span class="required">*</span></label>
+
+                        <input type="text" formControlName="destination" placeholder="Enter destination"
+                            [class.input-error]="isInvalid('destination')" />
+
+                        <small class="field-error" *ngIf="isInvalid('destination')">
+                            {{ getErrorMessage('destination') }}
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Purpose <span class="required">*</span></label>
+
+                        <input type="text" formControlName="purpose" placeholder="Enter purpose"
+                            [class.input-error]="isInvalid('purpose')" />
+
+                        <small class="field-error" *ngIf="isInvalid('purpose')">
+                            {{ getErrorMessage('purpose') }}
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Start Date <span class="required">*</span></label>
+
+                        <input type="date" formControlName="start_Date" [class.input-error]="isInvalid('start_Date')" />
+
+                        <small class="field-error" *ngIf="isInvalid('start_Date')">
+                            {{ getErrorMessage('start_Date') }}
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>End Date <span class="required">*</span></label>
+
+                        <input type="date" formControlName="end_Date"
+                            [class.input-error]="isInvalid('end_Date') || hasDateRangeError()" />
+
+                        <small class="field-error" *ngIf="isInvalid('end_Date')">
+                            {{ getErrorMessage('end_Date') }}
+                        </small>
+
+                        <small class="field-error" *ngIf="hasDateRangeError()">
+                            End date cannot be before start date.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estimated Budget <span class="required">*</span></label>
+
+                        <input type="number" formControlName="estimated_Budget" placeholder="Enter estimated budget"
+                            [class.input-error]="isInvalid('estimated_Budget')" />
+
+                        <small class="field-error" *ngIf="isInvalid('estimated_Budget')">
+                            {{ getErrorMessage('estimated_Budget') }}
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="policy-warning" *ngIf="isPolicyViolation">
+                    <span class="material-symbols-outlined">warning</span>
+                    Estimated budget exceeds company policy limit of ₹50,000.
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" (click)="cancel()" [disabled]="isLoading">
+                        Cancel
+                    </button>
+
+                    <button type="button" class="btn btn-outline" (click)="saveDraft()" [disabled]="isLoading">
+                        {{ isLoading ? 'Please wait...' : 'Save Draft' }}
+                    </button>
+
+                    <button type="button" class="btn btn-primary" (click)="submitRequest()" [disabled]="isLoading">
+                        {{ isLoading ? 'Please wait...' : 'Submit Request' }}
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

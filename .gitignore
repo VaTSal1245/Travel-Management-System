@@ -1,0 +1,69 @@
+# --------------------
+# .NET / Visual Studio
+# --------------------
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.rsuser
+
+# Logs
+logs/
+*.log
+
+# Real config files with secrets
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+.env
+.env.local
+
+# Uploaded files / expense proofs
+UploadedFiles/
+ExpenseProofs/
+Proofs/
+wwwroot/uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Optional editor settings
+.vscode/
+
+
+# Angular
+TMS-Frontend/node_modules/
+TMS-Frontend/.angular/
+TMS-Frontend/dist/
+TMS-Frontend/.cache/
+TMS-Frontend/.vscode/
+
+# .NET
+TMS/**/bin/
+TMS/**/obj/
+TMS/.vs/
+.vs/
+
+# Secrets
+TMS/**/appsettings.json
+TMS/**/appsettings.Development.json
+TMS/**/appsettings.Production.json
+.env
+.env.local
+
+# Uploaded files / proofs
+TMS/TMS/wwwroot/uploads/
+TMS/**/wwwroot/uploads/
+UploadedFiles/
+ExpenseProofs/
+Proofs/
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

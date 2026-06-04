@@ -1,0 +1,64 @@
+<div class="login-page">
+
+  <div class="login-hero">
+    <div class="hero-content">
+
+      <div class="hero-brand">
+        <span class="material-symbols-outlined">flight_takeoff</span>
+        <h1>TravelCorp</h1>
+      </div>
+
+      <h2>Corporate Travel Intelligence</h2>
+
+      <p>
+        Enterprise-grade travel request, approval, expense, and reimbursement management.
+      </p>
+    </div>
+  </div>
+
+  <div class="login-area">
+    <div class="login-card">
+      <h1>Welcome back</h1>
+      <p>Sign in to your enterprise travel dashboard.</p>
+
+      <form (ngSubmit)="login()">
+
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-box">
+            <span class="material-symbols-outlined">person</span>
+            <input
+              type="email"
+              name="email"
+              [(ngModel)]="loginData.email"
+              placeholder="Enter email"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-box">
+            <span class="material-symbols-outlined">lock</span>
+            <input
+              type="password"
+              name="password"
+              [(ngModel)]="loginData.password"
+              placeholder="Enter password"
+            />
+          </div>
+        </div>
+
+        <p class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <button class="login-btn" type="submit" [disabled]="isLoading">
+          {{ isLoading ? 'Signing in...' : 'Sign In' }}
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+</div>

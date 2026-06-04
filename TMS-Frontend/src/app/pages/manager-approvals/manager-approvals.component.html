@@ -1,0 +1,102 @@
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <h1>Manager Approvals</h1>
+            <p>Review pending travel requests from employees.</p>
+        </div>
+
+        <button class="btn btn-outline" (click)="loadPendingRequests()">
+            Refresh
+        </button>
+    </div>
+
+    <p class="success-text" *ngIf="successMessage">
+        {{ successMessage }}
+    </p>
+
+    <p class="error-text" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </p>
+
+    <p class="loading-text" *ngIf="isLoading">
+        Loading pending requests...
+    </p>
+
+    <div class="table-card" *ngIf="!isLoading">
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Destination</th>
+                        <th>Purpose</th>
+                        <th>Dates</th>
+                        <th>Budget</th>
+                        <th>Policy</th>
+                        <th>Comment</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let item of approvals; let i = index">
+                        <td>{{ i + 1 }}</td>
+
+                        <td>{{ getValue(item, 'destination', 'Destination') }}</td>
+
+                        <td>{{ getValue(item, 'purpose', 'Purpose') }}</td>
+
+                        <td>
+                            {{ formatDate(getValue(item, 'startDate', 'start_Date', 'StartDate')) }}
+                            -
+                            {{ formatDate(getValue(item, 'endDate', 'end_Date', 'EndDate')) }}
+                        </td>
+
+                        <td>
+                            ₹{{ getValue(item, 'estimatedBudget', 'estimated_Budget', 'EstimatedBudget') }}
+                        </td>
+
+                        <td>
+                            <span class="policy-badge"
+                                [class.policy-danger]="getValue(item, 'isPolicyViolation', 'is_Policy_Violation', 'IsPolicyViolation') === true"
+                                [class.policy-ok]="getValue(item, 'isPolicyViolation', 'is_Policy_Violation', 'IsPolicyViolation') !== true">
+                                {{
+                                getValue(item, 'isPolicyViolation', 'is_Policy_Violation', 'IsPolicyViolation') === true
+                                ? 'Violation'
+                                : 'OK'
+                                }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <input class="comment-input" type="text" placeholder="Add comment"
+                                [(ngModel)]="comments[getRequestId(item)]" />
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <button class="small-btn approve-btn" (click)="approve(item)"
+                                    [disabled]="actionLoadingId === getRequestId(item)">
+                                    Approve
+                                </button>
+
+                                <button class="small-btn reject-btn" (click)="reject(item)"
+                                    [disabled]="actionLoadingId === getRequestId(item)">
+                                    Reject
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="approvals.length === 0">
+                        <td colspan="8" class="empty-cell">
+                            No pending requests found.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

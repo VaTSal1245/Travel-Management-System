@@ -1,0 +1,26 @@
+.loading-text {
+  color: #5f6673;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.error-text {
+  background: #ffdad6;
+  color: #ba1a1a;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.empty-cell {
+  text-align: center;
+  padding: 28px;
+  color: #5f6673;
+}
+
+td,
+th {
+  vertical-align: middle;
+}

@@ -1,0 +1,95 @@
+<div class="page-container">
+
+  <div class="page-header">
+    <div>
+      <h1>My Travel Requests</h1>
+      <p>View and track your submitted travel requests.</p>
+    </div>
+
+    <a routerLink="/create-request" class="btn btn-primary">
+      <span class="material-symbols-outlined">add</span>
+      New Request
+    </a>
+  </div>
+
+  <p class="loading-text" *ngIf="isLoading">Loading travel requests...</p>
+
+  <p class="error-text" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <div class="table-card" *ngIf="!isLoading && !errorMessage">
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Destination</th>
+            <th>Purpose</th>
+            <th>Dates</th>
+            <th>Budget</th>
+            <th>Policy</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of requests; let i = index">
+            <td>{{ i + 1 }}</td>
+
+            <td>
+              {{ item.destination || item.Destination }}
+            </td>
+
+            <td>
+              {{ item.purpose || item.Purpose }}
+            </td>
+
+            <td>
+              {{ formatDate(item.start_Date || item.startDate) }}
+              -
+              {{ formatDate(item.end_Date || item.endDate) }}
+            </td>
+
+            <td>
+              ₹{{ item.estimated_Budget || item.estimatedBudget || 0 }}
+            </td>
+
+            <td>
+              <span class="policy-badge" [class.policy-danger]="item.is_Policy_Violation || item.isPolicyViolation"
+                [class.policy-ok]="!(item.is_Policy_Violation || item.isPolicyViolation)">
+                {{ getPolicyText(item) }}
+              </span>
+            </td>
+
+            <td>
+              <span class="status-badge" [ngClass]="getStatusClass(item.status || item.Status)">
+                {{ item.status || item.Status }}
+              </span>
+            </td>
+
+            <td>
+              <a class="table-link"
+                [routerLink]="['/request-details', item.travelRequestId || item.travelRequestID || item.travel_Request_Id]">
+                View
+              </a>
+
+              <a *ngIf="(item.status || item.Status) === 'Draft'" class="table-link edit-link"
+                [routerLink]="['/create-request', item.travelRequestId || item.travelRequestID || item.travel_Request_Id]">
+                Edit
+              </a>
+            </td>
+          </tr>
+
+          <tr *ngIf="requests.length === 0">
+            <td colspan="8" class="empty-cell">
+              No travel requests found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

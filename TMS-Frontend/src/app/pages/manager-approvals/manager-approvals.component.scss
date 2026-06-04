@@ -1,0 +1,95 @@
+.loading-text {
+  color: #5f6673;
+  font-size: 14px;
+}
+
+.success-text {
+  background: #e6f4ea;
+  color: #137333;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.error-text {
+  background: #ffdad6;
+  color: #ba1a1a;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.policy-badge {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.policy-ok {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.policy-danger {
+  background: #ffdad6;
+  color: #ba1a1a;
+}
+
+.comment-input {
+  width: 180px;
+  height: 36px;
+  border: 1px solid #cfd3da;
+  border-radius: 6px;
+  padding: 0 10px;
+  outline: none;
+}
+
+.comment-input:focus {
+  border-color: #0051d5;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.small-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.approve-btn {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.reject-btn {
+  background: #ffdad6;
+  color: #ba1a1a;
+}
+
+.small-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.empty-cell {
+  text-align: center;
+  padding: 28px;
+  color: #5f6673;
+}
+
+@media (max-width: 768px) {
+  .comment-input {
+    width: 160px;
+  }
+}

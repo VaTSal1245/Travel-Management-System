@@ -1,0 +1,84 @@
+.loading-text {
+  color: #5f6673;
+  font-size: 14px;
+}
+
+.success-text {
+  background: #e6f4ea;
+  color: #137333;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.error-text {
+  background: #ffdad6;
+  color: #ba1a1a;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.small-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.approve-btn {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.reject-btn {
+  background: #ffdad6;
+  color: #ba1a1a;
+}
+
+.reimburse-btn {
+  background: #dbeafe;
+  color: #0051d5;
+}
+
+.small-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.proof-btn {
+  border: 1px solid #cfd3da;
+  background: #ffffff;
+  color: #0051d5;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.proof-btn:hover {
+  background: #f3f4f6;
+}
+
+.done-text {
+  color: #137333;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.empty-cell {
+  text-align: center;
+  padding: 28px;
+  color: #5f6673;
+}

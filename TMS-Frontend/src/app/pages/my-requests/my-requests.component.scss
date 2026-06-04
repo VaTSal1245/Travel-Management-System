@@ -1,0 +1,53 @@
+.loading-text {
+  color: #5f6673;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.error-text {
+  background: #ffdad6;
+  color: #ba1a1a;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.table-link {
+  color: #0051d5;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.table-link:hover {
+  text-decoration: underline;
+}
+
+.policy-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.policy-ok {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.policy-danger {
+  background: #ffdad6;
+  color: #ba1a1a;
+}
+
+.empty-cell {
+  text-align: center;
+  color: #5f6673;
+  padding: 28px;
+}
+
+.edit-link {
+  margin-left: 12px;
+}

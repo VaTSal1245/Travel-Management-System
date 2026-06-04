@@ -1,0 +1,134 @@
+<div class="layout">
+
+  <!-- Mobile topbar -->
+  <header class="mobile-topbar">
+    <button class="menu-btn" (click)="toggleSidebar()">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+
+    <h2>TravelCorp</h2>
+
+    <button class="icon-btn">
+      <span class="material-symbols-outlined">account_circle</span>
+    </button>
+  </header>
+
+  <div class="overlay" *ngIf="isSidebarOpen" (click)="closeSidebar()"></div>
+
+  <aside class="sidebar" [class.sidebar-open]="isSidebarOpen">
+    <div class="brand">
+      <div class="brand-icon">
+        <span class="material-symbols-outlined">corporate_fare</span>
+      </div>
+
+      <div>
+        <h1>TravelCorp</h1>
+        <p>Enterprise Portal</p>
+      </div>
+    </div>
+
+    <button *ngIf="canShow(['Employee', 'Manager'])" class="new-request-btn" routerLink="/create-request"
+      (click)="closeSidebar()">
+      <span class="material-symbols-outlined">add</span>
+      New Request
+    </button>
+
+    <nav class="nav-menu">
+
+      <a routerLink="/dashboard" routerLinkActive="active" (click)="closeSidebar()">
+        <span class="material-symbols-outlined">grid_view</span>
+        Dashboard
+      </a>
+
+      <a *ngIf="canShow(['Employee', 'Manager'])" routerLink="/my-requests" routerLinkActive="active"
+        (click)="closeSidebar()">
+        <span class="material-symbols-outlined">flight_takeoff</span>
+        My Requests
+      </a>
+
+      <a *ngIf="canShow(['Employee', 'Manager'])" routerLink="/create-request" routerLinkActive="active"
+        (click)="closeSidebar()">
+        <span class="material-symbols-outlined">add_circle</span>
+        Create Request
+      </a>
+
+      <a *ngIf="canShow(['Employee', 'Manager'])" routerLink="/expenses/1" routerLinkActive="active"
+        (click)="closeSidebar()">
+        <span class="material-symbols-outlined">receipt_long</span>
+        Expenses
+      </a>
+
+      <a *ngIf="canShow(['Manager'])" routerLink="/manager-approvals" routerLinkActive="active"
+        (click)="closeSidebar()">
+        <span class="material-symbols-outlined">fact_check</span>
+        Manager Approvals
+      </a>
+
+      <a *ngIf="canShow(['Finance'])" routerLink="/finance-approvals" routerLinkActive="active"
+        (click)="closeSidebar()">
+        <span class="material-symbols-outlined">verified</span>
+        Finance Approvals
+      </a>
+
+      <a *ngIf="canShow(['Finance'])" routerLink="/reimbursements" routerLinkActive="active" (click)="closeSidebar()">
+        <span class="material-symbols-outlined">account_balance_wallet</span>
+        Reimbursements
+      </a>
+
+      <a *ngIf="canShow(['Admin'])" routerLink="/user-management" routerLinkActive="active" (click)="closeSidebar()">
+        <span class="material-symbols-outlined">manage_accounts</span>
+        User Management
+      </a>
+
+      <a *ngIf="canShow(['Admin'])" routerLink="/department-management" routerLinkActive="active"
+        (click)="closeSidebar()">
+        <span class="material-symbols-outlined">apartment</span>
+        Departments
+      </a>
+
+      <a *ngIf="canShow(['Admin'])" routerLink="/audit-logs" routerLinkActive="active" (click)="closeSidebar()">
+        <span class="material-symbols-outlined">history</span>
+        Audit Logs
+      </a>
+
+    </nav>
+  </aside>
+
+  <!-- Main area -->
+  <section class="main-area">
+    <header class="topbar">
+      <div class="search-box">
+        <span class="material-symbols-outlined">search</span>
+        <input type="text" placeholder="Search requests, trips, expenses..." />
+      </div>
+
+      <div class="topbar-title">
+        <h2>Management Console</h2>
+        <p>{{ role }}</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" (click)="logout()" title="Logout">
+          <span class="material-symbols-outlined">logout</span>
+        </button>
+
+        <button class="icon-btn">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+
+        <button class="icon-btn">
+          <span class="material-symbols-outlined">help</span>
+        </button>
+
+        <button class="profile-btn">
+          <span class="material-symbols-outlined">person</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </section>
+
+</div>

@@ -1,0 +1,133 @@
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <h1>Expenses</h1>
+            <p>Submit and view expenses for this travel request.</p>
+        </div>
+
+        <a [routerLink]="['/request-details', travelRequestId]" class="btn btn-outline">
+            Back
+        </a>
+    </div>
+
+    <p class="success-text" *ngIf="successMessage">
+        {{ successMessage }}
+    </p>
+
+    <p class="error-text" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </p>
+
+    <div class="expense-grid">
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Submit Expense</h2>
+            </div>
+
+            <div class="card-body">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" name="amount" [(ngModel)]="expense.amount" placeholder="Enter amount" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" [(ngModel)]="expense.category">
+                            <option value="">Select category</option>
+                            <option value="Food">Food</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Taxi">Taxi</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Proof File</label>
+                        <input id="proofFile" type="file" name="proofFile" (change)="onFileSelected($event)" />
+                    </div>
+
+                </div>
+
+                <!-- <div class="form-group description-box">
+                    <label>Description</label>
+                    <textarea name="description" [(ngModel)]="expense.description"
+                        placeholder="Enter expense description"></textarea>
+                </div> -->
+
+                <div class="form-actions">
+                    <button class="btn btn-outline" type="button" (click)="resetForm()">
+                        Clear
+                    </button>
+
+                    <button class="btn btn-primary" type="button" (click)="submitExpense()" [disabled]="isSaving">
+                        {{ isSaving ? 'Submitting...' : 'Submit Expense' }}
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Expense List</h2>
+            </div>
+
+            <div class="card-body">
+
+                <p class="loading-text" *ngIf="isLoading">
+                    Loading expenses...
+                </p>
+
+                <div class="table-responsive" *ngIf="!isLoading">
+                    <table>
+                        <thead>
+                            <tr>
+                            <tr>
+                                <th>#</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr *ngFor="let item of expenses; let i = index">
+                                <td>{{ i + 1 }}</td>
+
+                                <td>
+                                    {{ getValue(item, 'category', 'Category') }}
+                                </td>
+
+                                <td>
+                                    ₹{{ getValue(item, 'amount', 'Amount') }}
+                                </td>
+
+                                <td>
+                                    <span class="status-badge"
+                                        [ngClass]="getStatusClass(getValue(item, 'status', 'Status'))">
+                                        {{ getValue(item, 'status', 'Status') }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ formatDate(getValue(item, 'createdAt', 'CreatedAt')) }}
+                                </td>
+                            </tr>
+
+                            <td colspan="5" class="empty-cell" *ngIf="">
+                                No expenses submitted yet.
+                            </td>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

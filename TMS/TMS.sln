@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37111.16 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TMS", "TMS\TMS.csproj", "{F5D72D50-443C-4782-99E9-B1D23B2A1895}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TMS.Buisness", "Buisness\TMS.Buisness.csproj", "{5CC4D7CF-A7DF-4650-8DDB-7CFA2709F39A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TMS.Data", "TMS.Data\TMS.Data.csproj", "{E58B34BE-D343-441E-9F61-B177626FC414}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F5D72D50-443C-4782-99E9-B1D23B2A1895}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5D72D50-443C-4782-99E9-B1D23B2A1895}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5D72D50-443C-4782-99E9-B1D23B2A1895}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5D72D50-443C-4782-99E9-B1D23B2A1895}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5CC4D7CF-A7DF-4650-8DDB-7CFA2709F39A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CC4D7CF-A7DF-4650-8DDB-7CFA2709F39A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CC4D7CF-A7DF-4650-8DDB-7CFA2709F39A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CC4D7CF-A7DF-4650-8DDB-7CFA2709F39A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E58B34BE-D343-441E-9F61-B177626FC414}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E58B34BE-D343-441E-9F61-B177626FC414}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E58B34BE-D343-441E-9F61-B177626FC414}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E58B34BE-D343-441E-9F61-B177626FC414}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E5636346-DF92-419F-8BA0-4B6488338871}
+	EndGlobalSection
+EndGlobal

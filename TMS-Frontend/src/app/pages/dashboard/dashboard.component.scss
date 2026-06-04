@@ -1,0 +1,159 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #cfd3da;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.stat-card p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #5f6673;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-card h2 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  color: #0b1220;
+}
+
+.stat-card span {
+  color: #0051d5;
+  font-size: 32px;
+}
+
+.approved-icon {
+  color: #137333 !important;
+}
+
+.pending-icon {
+  color: #b06000 !important;
+}
+
+.rejected-icon {
+  color: #ba1a1a !important;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.recent-card {
+  min-width: 0;
+}
+
+.view-link,
+.table-link {
+  color: #0051d5;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.view-link:hover,
+.table-link:hover {
+  text-decoration: underline;
+}
+
+.quick-card {
+  align-self: start;
+}
+
+.quick-actions {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quick-action {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #e3e6eb;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #0b1220;
+  background: #ffffff;
+}
+
+.quick-action:hover {
+  background: #f3f4f6;
+  border-color: #cfd3da;
+}
+
+.quick-action span {
+  color: #0051d5;
+  font-size: 28px;
+}
+
+.quick-action h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.quick-action p {
+  margin: 0;
+  color: #5f6673;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card h2 {
+    font-size: 28px;
+  }
+}
+
+.loading-text {
+  color: #5f6673;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.error-text {
+  background: #ffdad6;
+  color: #ba1a1a;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.empty-cell {
+  text-align: center;
+  padding: 28px;
+  color: #5f6673;
+}

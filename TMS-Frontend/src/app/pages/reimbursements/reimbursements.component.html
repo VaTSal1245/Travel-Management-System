@@ -1,0 +1,114 @@
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <h1>Expense Reimbursements</h1>
+            <p>Review submitted expenses and process reimbursements.</p>
+        </div>
+
+        <button class="btn btn-outline" type="button" (click)="loadPendingExpenses()">
+            Refresh
+        </button>
+    </div>
+
+    <p class="success-text" *ngIf="successMessage">
+        {{ successMessage }}
+    </p>
+
+    <p class="error-text" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </p>
+
+    <p class="loading-text" *ngIf="isLoading">
+        Loading pending expenses...
+    </p>
+
+    <div class="table-card" *ngIf="!isLoading">
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Request ID</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th>Proof</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let item of expenses; let i = index">
+                        <td>{{ i + 1 }}</td>
+
+                        <td>
+                            {{ getValue(item, 'travelRequestId', 'TravelRequestId') }}
+                        </td>
+
+                        <td>
+                            {{ getValue(item, 'category', 'Category') }}
+                        </td>
+
+                        <td>
+                            ₹{{ getValue(item, 'amount', 'Amount') }}
+                        </td>
+
+                        <td>
+                            <span class="status-badge" [ngClass]="getStatusClass(getValue(item, 'status', 'Status'))">
+                                {{ getValue(item, 'status', 'Status') }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ formatDate(getValue(item, 'createdAt', 'CreatedAt')) }}
+                        </td>
+
+                        <td>
+                            <button *ngIf="hasProof(item)" class="proof-btn" type="button" (click)="viewProof(item)">
+                                View Proof
+                            </button>
+
+                            <span *ngIf="!hasProof(item)">
+                                No Proof
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <button *ngIf="isSubmitted(item)" class="small-btn approve-btn" type="button"
+                                    (click)="approve(item)" [disabled]="actionLoadingId === getExpenseId(item)">
+                                    Approve
+                                </button>
+
+                                <button *ngIf="isSubmitted(item)" class="small-btn reject-btn" type="button"
+                                    (click)="reject(item)" [disabled]="actionLoadingId === getExpenseId(item)">
+                                    Reject
+                                </button>
+
+                                <button *ngIf="isApproved(item)" class="small-btn reimburse-btn" type="button"
+                                    (click)="reimburse(item)" [disabled]="actionLoadingId === getExpenseId(item)">
+                                    Reimburse
+                                </button>
+
+                                <span *ngIf="isReimbursed(item)" class="done-text">
+                                    Completed
+                                </span>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="expenses.length === 0">
+                        <td colspan="8" class="empty-cell">
+                            No pending expenses found.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

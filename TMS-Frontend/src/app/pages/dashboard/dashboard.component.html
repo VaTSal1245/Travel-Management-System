@@ -1,0 +1,303 @@
+<div class="page-container">
+
+  <div class="page-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Welcome back. Here is your Travel Management System overview.</p>
+    </div>
+
+    <a *ngIf="canShow(['Employee', 'Manager'])" routerLink="/create-request" class="btn btn-primary">
+      <span class="material-symbols-outlined">add</span>
+      New Request
+    </a>
+  </div>
+
+  <p class="error-text" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <p class="loading-text" *ngIf="isLoading">
+    Loading dashboard...
+  </p>
+
+  <div *ngIf="!isLoading && !errorMessage">
+
+    <!-- Employee / Manager dashboard -->
+    <div class="stats-grid" *ngIf="canShow(['Employee', 'Manager'])">
+
+      <div class="stat-card">
+        <div>
+          <p>Total Requests</p>
+          <h2>{{ stats.totalRequests }}</h2>
+        </div>
+        <span class="material-symbols-outlined">assignment</span>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <p>Approved</p>
+          <h2>{{ stats.approvedRequests }}</h2>
+        </div>
+        <span class="material-symbols-outlined approved-icon">check_circle</span>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <p>Pending</p>
+          <h2>{{ stats.pendingRequests }}</h2>
+        </div>
+        <span class="material-symbols-outlined pending-icon">hourglass_empty</span>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <p>Rejected</p>
+          <h2>{{ stats.rejectedRequests }}</h2>
+        </div>
+        <span class="material-symbols-outlined rejected-icon">cancel</span>
+      </div>
+
+      <div class="stat-card" *ngIf="role === 'Manager'">
+        <div>
+          <p>Pending Manager Approvals</p>
+          <h2>{{ stats.pendingApprovals }}</h2>
+        </div>
+        <span class="material-symbols-outlined pending-icon">fact_check</span>
+      </div>
+
+    </div>
+
+    <!-- Finance dashboard -->
+    <div class="stats-grid" *ngIf="role === 'Finance'">
+
+      <div class="stat-card">
+        <div>
+          <p>Pending Travel Approvals</p>
+          <h2>{{ stats.pendingApprovals }}</h2>
+        </div>
+        <span class="material-symbols-outlined pending-icon">verified</span>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <p>Pending Expenses</p>
+          <h2>{{ stats.pendingExpenses }}</h2>
+        </div>
+        <span class="material-symbols-outlined pending-icon">receipt_long</span>
+      </div>
+
+    </div>
+
+    <!-- Admin dashboard -->
+    <div class="stats-grid" *ngIf="role === 'Admin'">
+
+      <div class="stat-card">
+        <div>
+          <p>Total Users</p>
+          <h2>{{ stats.totalUsers }}</h2>
+        </div>
+        <span class="material-symbols-outlined">groups</span>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <p>Total Departments</p>
+          <h2>{{ stats.totalDepartments }}</h2>
+        </div>
+        <span class="material-symbols-outlined">apartment</span>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <p>Audit Logs</p>
+          <h2>{{ stats.auditLogs }}</h2>
+        </div>
+        <span class="material-symbols-outlined">history</span>
+      </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+      <!-- Recent requests for Employee/Manager -->
+      <div class="card recent-card" *ngIf="canShow(['Employee', 'Manager'])">
+        <div class="card-header">
+          <h2>Recent Travel Requests</h2>
+
+          <a routerLink="/my-requests" class="view-link">
+            View All
+          </a>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Destination</th>
+                <th>Purpose</th>
+                <th>Dates</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let item of recentRequests; let i = index">
+                <td>{{ i + 1 }}</td>
+
+                <td>{{ getValue(item, 'destination', 'Destination') }}</td>
+
+                <td>{{ getValue(item, 'purpose', 'Purpose') }}</td>
+
+                <td>
+                  {{ formatDate(getValue(item, 'startDate', 'start_Date', 'StartDate')) }}
+                  -
+                  {{ formatDate(getValue(item, 'endDate', 'end_Date', 'EndDate')) }}
+                </td>
+
+                <td>
+                  <span class="status-badge" [ngClass]="getStatusClass(getValue(item, 'status', 'Status'))">
+                    {{ getValue(item, 'status', 'Status') }}
+                  </span>
+                </td>
+
+                <td>
+                  <a class="table-link"
+                    [routerLink]="['/request-details', getValue(item, 'travelRequestId', 'TravelRequestId')]">
+                    View
+                  </a>
+                </td>
+              </tr>
+
+              <tr *ngIf="recentRequests.length === 0">
+                <td colspan="6" class="empty-cell">
+                  No recent requests found.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent audit logs for Admin -->
+      <div class="card recent-card" *ngIf="role === 'Admin'">
+        <div class="card-header">
+          <h2>Recent Audit Logs</h2>
+
+          <a routerLink="/audit-logs" class="view-link">
+            View All
+          </a>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Entity</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let item of recentAuditLogs; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ getValue(item, 'userName', 'UserName') }}</td>
+                <td>{{ getValue(item, 'action', 'Action') }}</td>
+                <td>{{ getValue(item, 'entityName', 'EntityName') }}</td>
+                <td>{{ formatDate(getValue(item, 'createdAt', 'CreatedAt')) }}</td>
+              </tr>
+
+              <tr *ngIf="recentAuditLogs.length === 0">
+                <td colspan="5" class="empty-cell">
+                  No audit logs found.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="card quick-card">
+        <div class="card-header">
+          <h2>Quick Actions</h2>
+        </div>
+
+        <div class="quick-actions">
+
+          <a *ngIf="canShow(['Employee', 'Manager'])" routerLink="/create-request" class="quick-action">
+            <span class="material-symbols-outlined">add_circle</span>
+            <div>
+              <h3>Create Request</h3>
+              <p>Submit a new travel request</p>
+            </div>
+          </a>
+
+          <a *ngIf="canShow(['Employee', 'Manager'])" routerLink="/my-requests" class="quick-action">
+            <span class="material-symbols-outlined">flight_takeoff</span>
+            <div>
+              <h3>My Requests</h3>
+              <p>View your travel requests</p>
+            </div>
+          </a>
+
+          <a *ngIf="role === 'Manager'" routerLink="/manager-approvals" class="quick-action">
+            <span class="material-symbols-outlined">fact_check</span>
+            <div>
+              <h3>Manager Approvals</h3>
+              <p>Approve team requests</p>
+            </div>
+          </a>
+
+          <a *ngIf="role === 'Finance'" routerLink="/finance-approvals" class="quick-action">
+            <span class="material-symbols-outlined">verified</span>
+            <div>
+              <h3>Finance Approvals</h3>
+              <p>Review travel approvals</p>
+            </div>
+          </a>
+
+          <a *ngIf="role === 'Finance'" routerLink="/reimbursements" class="quick-action">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <div>
+              <h3>Reimbursements</h3>
+              <p>Process expense reimbursements</p>
+            </div>
+          </a>
+
+          <a *ngIf="role === 'Admin'" routerLink="/user-management" class="quick-action">
+            <span class="material-symbols-outlined">manage_accounts</span>
+            <div>
+              <h3>User Management</h3>
+              <p>Manage users</p>
+            </div>
+          </a>
+
+          <a *ngIf="role === 'Admin'" routerLink="/department-management" class="quick-action">
+            <span class="material-symbols-outlined">apartment</span>
+            <div>
+              <h3>Departments</h3>
+              <p>Manage departments</p>
+            </div>
+          </a>
+
+          <a *ngIf="role === 'Admin'" routerLink="/audit-logs" class="quick-action">
+            <span class="material-symbols-outlined">history</span>
+            <div>
+              <h3>Audit Logs</h3>
+              <p>View system activity</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

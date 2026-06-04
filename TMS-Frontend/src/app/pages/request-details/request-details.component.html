@@ -1,0 +1,106 @@
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <h1>Request Details</h1>
+            <p>View complete travel request information.</p>
+        </div>
+
+        <a routerLink="/my-requests" class="btn btn-outline">
+            Back
+        </a>
+    </div>
+
+    <p class="loading-text" *ngIf="isLoading">
+        Loading request details...
+    </p>
+
+    <p class="error-text" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </p>
+
+    <div class="details-grid" *ngIf="!isLoading && !errorMessage && request">
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Travel Information</h2>
+
+                <span class="status-badge" [ngClass]="getStatusClass()">
+                    {{ getStatus() }}
+                </span>
+            </div>
+
+            <div class="card-body">
+
+                <div class="details-row">
+                    <span>Request ID</span>
+                    <strong>{{ getValue('travelRequestId', 'travelRequestID', 'travel_Request_Id') }}</strong>
+                </div>
+
+                <div class="details-row">
+                    <span>Destination</span>
+                    <strong>{{ getValue('destination', 'Destination') }}</strong>
+                </div>
+
+                <div class="details-row">
+                    <span>Purpose</span>
+                    <strong>{{ getValue('purpose', 'Purpose') }}</strong>
+                </div>
+
+                <div class="details-row">
+                    <span>Start Date</span>
+                    <strong>{{ formatDate(getValue('startDate', 'start_Date', 'StartDate')) }}</strong>
+                </div>
+
+                <div class="details-row">
+                    <span>End Date</span>
+                    <strong>{{ formatDate(getValue('endDate', 'end_Date', 'EndDate')) }}</strong>
+                </div>
+
+                <div class="details-row">
+                    <span>Estimated Budget</span>
+                    <strong>₹{{ getValue('estimatedBudget', 'estimated_Budget', 'EstimatedBudget') }}</strong>
+                </div>
+
+                <div class="details-row">
+                    <span>Policy Status</span>
+
+                    <strong [class.policy-danger]="isPolicyViolation()" [class.policy-ok]="!isPolicyViolation()">
+                        {{ isPolicyViolation() ? 'Violation' : 'OK' }}
+                    </strong>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card action-card">
+            <div class="card-header">
+                <h2>Next Actions</h2>
+            </div>
+
+            <div class="card-body">
+
+                <p class="note">
+                    Actions are available based on request status and your role.
+                </p>
+
+                <a *ngIf="canAccessItinerary()" class="action-link" [routerLink]="['/itinerary', requestId]">
+                    <span class="material-symbols-outlined">hotel</span>
+                    View / Add Itinerary
+                </a>
+
+                <a *ngIf="canAccessExpenses()" class="action-link" [routerLink]="['/expenses', requestId]">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    Submit Expenses
+                </a>
+
+                <p class="empty-action" *ngIf="!canAccessItinerary() && !canAccessExpenses()">
+                    No further action available for current status.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
